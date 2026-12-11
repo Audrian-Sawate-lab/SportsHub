@@ -1,0 +1,1088 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sports World</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef5fc;
+            color: #17324d;
+            overflow: hidden;
+        }
+
+    
+        header {
+            height: 85px;
+            background: linear-gradient(120deg, #063b78, #087bc0);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            color: white;
+            box-shadow: 0 3px 12px #0002;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #55d6df;
+        }
+
+        nav {
+            display: flex;
+            gap: 5px;
+        }
+
+        nav button {
+            background: transparent;
+            color: white;
+            border: none;
+            padding: 12px 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        nav button:hover,
+        nav button.selected {
+            background: #55d6df;
+            color: #063b78;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            height: calc(100vh - 125px);
+            padding: 25px 5%;
+        }
+
+        .page {
+            display: none;
+            height: 100%;
+            width: 100%;
+            animation: appear .3s ease;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-heading {
+            text-align: center;
+            margin: 0 0 20px;
+        }
+
+        .page-heading h2 {
+            color: #0750ad;
+            font-size: 30px;
+            margin: 0 0 8px;
+        }
+
+        .page-heading p {
+            color: #61758a;
+            margin: 0;
+        }
+
+
+        #home {
+            background:
+                linear-gradient(90deg, #032b56e8, #032b5655),
+                url('https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1600&q=80');
+            background-position: center;
+            background-size: cover;
+            border-radius: 20px;
+            justify-content: center;
+            padding: 8%;
+            color: white;
+        }
+
+        #home h1 {
+            font-size: clamp(40px, 5vw, 65px);
+            margin: 0 0 15px;
+            line-height: 1.1;
+        }
+
+        #home p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .home-label {
+            color: #55d6df;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #00bd67;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background: #078c50;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 35px;
+            align-items: center;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .about-content img {
+            width: 100%;
+            height: 100%;
+            max-height: 430px;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .about-text {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #00000010;
+            line-height: 1.7;
+        }
+
+        .about-text h3 {
+            color: #087bc0;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 12px;
+            box-shadow: 0 4px 15px #00000012;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: .2s;
+            min-height: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px #00000020;
+        }
+
+        .card img {
+            width: 100%;
+            height: clamp(90px, 15vh, 155px);
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            color: #0750ad;
+            margin: 10px 0 5px;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #61758a;
+            margin: 5px 0;
+            line-height: 1.4;
+        }
+
+
+        .rules-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-rows: none;
+            grid-auto-rows: minmax(260px, auto);
+            gap: 16px;
+            overflow-y: auto;
+            padding: 4px 8px 12px 2px;
+            align-content: start;
+        }
+
+        .rules-grid .rule-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            text-align: left;
+            padding: 14px;
+            overflow: visible;
+            min-height: 260px;
+        }
+
+        .rules-grid .rule-card img {
+            width: 100%;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .rules-grid .rule-card h3 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .rules-grid .rule-card ul {
+            margin: 0;
+            padding-left: 21px;
+            color: #425b73;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .rules-grid .rule-card li {
+            margin: 4px 0;
+        }
+
+ 
+        .feature-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .feature-layout > img {
+            width: 100%;
+            height: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .info-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        .info-panel h3 {
+            color: #0750ad;
+        }
+
+        .tips div {
+            background: #e0f8f4;
+            padding: 13px;
+            margin: 10px 0;
+            border-radius: 9px;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            flex: 1;
+            max-width: 850px;
+            width: 100%;
+            margin: auto;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #0750ad, #55baca);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            line-height: 1.8;
+        }
+
+        form {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        form label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #d4dfeb;
+            border-radius: 8px;
+            font-family: Arial;
+        }
+
+        form textarea {
+            height: 90px;
+            resize: none;
+        }
+
+
+        footer {
+            height: 40px;
+            background: #063b78;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+
+        .video-box {
+            background: #0750ad;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .video-box h3 {
+            margin: 0 0 10px;
+        }
+
+        .video-box iframe {
+            width: 100%;
+            max-width: 430px;
+            height: 175px;
+            border: 0;
+            border-radius: 10px;
+        }
+
+
+
+        #sports .card {
+            cursor: pointer;
+        }
+
+        #sports .card:focus {
+            outline: 3px solid #55d6df;
+            outline-offset: 3px;
+        }
+
+ 
+        .sport-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .sport-modal.show {
+            display: flex;
+        }
+
+        .sport-modal-content {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 18px;
+            padding: 25px;
+            position: relative;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .sport-modal-content h2 {
+            color: #0750ad;
+            margin-top: 0;
+        }
+
+        .sport-modal-content h3 {
+            color: #087bc0;
+            margin-bottom: 5px;
+        }
+
+        .sport-modal-content p,
+        .sport-modal-content li {
+            color: #61758a;
+        }
+
+        .sport-modal-content img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: #0750ad;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+
+        @media (max-width: 750px) {
+            header {
+                height: auto;
+                min-height: 100px;
+                padding: 12px;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav button {
+                font-size: 12px;
+                padding: 8px;
+            }
+
+            main {
+                height: calc(100vh - 140px);
+                padding: 12px;
+            }
+
+            .about-content,
+            .feature-layout,
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .about-content img,
+            .feature-layout > img {
+                height: 150px;
+            }
+
+            .about-text,
+            .info-panel {
+                padding: 12px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .rules-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-rows: none;
+                grid-auto-rows: minmax(245px, auto);
+                overflow-y: auto;
+            }
+
+            .rules-grid .rule-card {
+                padding: 10px;
+                min-height: 245px;
+            }
+
+            .rules-grid .rule-card img {
+                height: 105px;
+            }
+
+            .rules-grid .rule-card h3 {
+                font-size: 17px;
+            }
+
+            .rules-grid .rule-card ul {
+                font-size: 13px;
+            }
+
+            .card {
+                padding: 7px;
+            }
+
+            .card img {
+                height: 65px;
+            }
+
+            .card h3 {
+                font-size: 14px;
+                margin: 5px;
+            }
+
+            .card p {
+                font-size: 11px;
+            }
+
+            .page-heading {
+                margin-bottom: 10px;
+            }
+
+            .page-heading h2 {
+                font-size: 23px;
+            }
+
+            .contact-info {
+                padding: 12px;
+            }
+
+            form {
+                padding: 12px;
+            }
+
+            .video-box iframe {
+                height: 115px;
+            }
+        }
+
+
+
+        .rules-grid {
+            flex: 1 1 auto;
+            min-height: 0;
+            align-items: start;
+            align-content: start;
+            grid-auto-rows: max-content;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding: 6px 10px 16px 2px;
+        }
+
+        .rules-grid .rule-card {
+            height: auto;
+            min-height: 0;
+            min-width: 0;
+            justify-content: flex-start;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+            transform: none;
+        }
+
+        .rules-grid .rule-card:hover {
+            transform: none;
+        }
+
+        .rules-grid .rule-card img {
+            flex: 0 0 125px;
+            min-height: 125px;
+        }
+
+        .rules-grid .rule-card ul {
+            margin-top: 2px;
+            padding-left: 22px;
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        .rules-grid .rule-card li {
+            line-height: 1.55;
+            margin: 6px 0;
+        }
+
+        @media (max-width: 750px) {
+            .rules-grid .rule-card img {
+                flex-basis: 105px;
+                min-height: 105px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🏆 SPORTS <span>WORLD</span></div>
+
+        <nav>
+            <button class="selected" onclick="showPage('home', this)">Home</button>
+            <button onclick="showPage('about', this)">About</button>
+            <button onclick="showPage('sports', this)">Sports</button>
+            <button onclick="showPage('rules', this)">Rules</button>
+            <button onclick="showPage('benefits', this)">Benefits</button>
+            <button onclick="showPage('training', this)">Training</button>
+            <button onclick="showPage('contact', this)">Contact</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page active" id="home">
+            <div class="home-label">WELCOME TO SPORTS WORLD</div>
+
+            <h1>DISCOVER THE<br>WORLD OF SPORTS</h1>
+
+            <p>Stay active. Build teamwork. Reach your goals.</p>
+
+            <div>
+                <button class="button" onclick="showPage('about')">
+                    EXPLORE MORE →
+                </button>
+            </div>
+        </section>
+
+
+        <section class="page" id="about">
+
+            <div class="page-heading">
+                <h2>ABOUT SPORTS</h2>
+                <p>Learn about sports and their importance in our lives.</p>
+            </div>
+
+            <div class="about-content">
+
+                <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80"
+                     alt="Athletes running">
+
+                <div class="about-text">
+                    <h3>WHAT ARE SPORTS?</h3>
+                    <p>
+                        Sports are physical activities that involve
+                        skill, teamwork, competition, and fun.
+                    </p>
+
+                    <h3>WHY ARE SPORTS IMPORTANT?</h3>
+                    <p>
+                        Sports help us stay healthy, develop discipline,
+                        improve our skills, and learn how to work with others.
+                    </p>
+
+                    <h3>OUR GOAL</h3>
+                    <p>
+                        To encourage everyone to enjoy sports
+                        and live an active lifestyle.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="page" id="sports">
+
+            <div class="page-heading">
+                <h2>TYPES OF SPORTS</h2>
+                <p>Click any sport to learn more about it.</p>
+            </div>
+
+            <div class="cards">
+
+                <div class="card" onclick="openSport('Basketball')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Basketball')}">
+                    <img src="https://contents.mediadecathlon.com/p3095465/k$30b3143a7317baba1318c7e5b6c3d1c7/size-7-basketball-essential-r100-orange-kipsta-8547127.jpg?f=1920x0&format=auto" alt="Basketball">
+                    <h3>Basketball</h3>
+                    <p>A team sport played by shooting a ball into a hoop.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Football')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Football')}">
+                    <img src="https://images.rawpixel.com/image_800/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcC0yNTkta3V0Njc3MS1qal8xLmpwZw.jpg" alt="Football">
+                    <h3>Football</h3>
+                    <p>A sport where players work together to score goals.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Volleyball')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Volleyball')}">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-VsQbOVR07IiiqYZQ_8qLVVhe5aOMffg7hK81R8FSAeL_Xk0qgpYHTrN_&s=10" alt="Volleyball">
+                    <h3>Volleyball</h3>
+                    <p>A team sport played by hitting a ball over a net.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Boxing')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Boxing')}">
+                    <img src="https://i.pinimg.com/736x/0b/bc/17/0bbc17709416c5aef619e21093c82c67.jpg" alt="Boxing">
+                    <h3>Boxing</h3>
+                    <p>A sport that involves punching, defending, and footwork.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Baseball')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Baseball')}">
+                    <img src="https://img.magnific.com/free-photo/baseball_23-2152015627.jpg?semt=ais_hybrid&w=740&q=80" alt="Baseball">
+                    <h3>Baseball</h3>
+                    <p>A sport played using a bat, ball, and gloves.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Badminton')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Badminton')}">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSNFANOsbIQ2Pgn8tG3YqHmnr9AH50QueHZwIWPNShJT7mqBIJL3yUeT-4&s=10" alt="Badminton">
+                    <h3>Badminton</h3>
+                    <p>A racket sport played using a shuttlecock.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Tennis')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Tennis')}">
+                    <img src="https://th.bing.com/th/id/R.9fc9c1b8ed1060e2eedb9891001a61d1?rik=eOFFMykYeYSypg&riu=http%3a%2f%2fimages.wikia.com%2fnintendo%2fen%2fimages%2f3%2f3e%2fMTO_Tennis_Ball.png&ehk=ESWUIKe6KfEUfR51PZcwnYuTyUDoF3%2f60lbWI3ka6Yg%3d&risl=1&pid=ImgRaw&r=0" alt="Tennis">
+                    <h3>Tennis</h3>
+                    <p>A racket sport where players hit a ball over a net.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Swimming')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Swimming')}">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.QxbSDbTJZuLOUl63QdljdAHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Swimming">
+                    <h3>Swimming</h3>
+                    <p>A water sport that uses different swimming strokes.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Athletics')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Athletics')}">
+                    <img src="https://images.squarespace-cdn.com/content/v1/62fbfbed423b4f1bb8caed31/cab94db4-0de7-4913-81bb-5f9f64c47894/4.jpg?format=1500w" alt="Athletics">
+                    <h3>Athletics</h3>
+                    <p>Includes running, jumping, and throwing events.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="page" id="rules">
+
+            <div class="page-heading">
+                <h2>SPORTS RULES</h2>
+                <p>Learn the basic rules of popular sports.</p>
+            </div>
+
+            <div class="cards rules-grid" id="rulesCards">
+                <!-- The full rules for all sports are added here by JavaScript. -->
+            </div>
+        </section>
+
+
+        <section class="page" id="benefits">
+
+            <div class="page-heading">
+                <h2>HEALTH BENEFITS</h2>
+                <p>Discover how sports can improve our daily lives.</p>
+            </div>
+
+            <div class="feature-layout">
+
+                <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=900&q=80"
+                     alt="People jogging">
+
+                <div class="info-panel">
+                    <h3>WHY SHOULD WE PLAY SPORTS?</h3>
+
+                    <div class="tips">
+                        <div>✓ Staying physically fit</div>
+                        <div>✓ Reducing stress</div>
+                        <div>✓ Building teamwork</div>
+                        <div>✓ Improving discipline</div>
+                        <div>✓ Developing confidence</div>
+                    </div>
+
+                    <p>Sports help us maintain a healthy and active lifestyle.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="page" id="training">
+
+            <div class="page-heading">
+                <h2>TRAINING TIPS</h2>
+                <p>Simple tips to help you exercise safely.</p>
+            </div>
+
+            <div class="feature-layout">
+
+                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80"
+                     alt="Fitness training">
+
+                <div class="info-panel">
+                    <h3>IMPORTANT TRAINING TIPS</h3>
+
+                    <div class="tips">
+                        <div>1. Warm up before exercising.</div>
+                        <div>2. Stretch your muscles.</div>
+                        <div>3. Drink enough water.</div>
+                        <div>4. Follow safety rules.</div>
+                        <div>5. Get enough rest.</div>
+                    </div>
+
+                    <p>Always exercise safely and listen to your body.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+       
+        <section class="page" id="contact">
+
+            <div class="page-heading">
+                <h2>CONTACT US</h2>
+                <p>We would love to hear from you!</p>
+            </div>
+
+            <div class="contact-layout">
+
+                <div class="contact-info">
+                    <h2 style="color:white;">GET IN TOUCH</h2>
+                    <h1>✉</h1>
+                    <h3>Have Questions?</h3>
+                    <p>Send us your message or suggestions.</p>
+                    <p>📧 Sportsworldssss@gmail.com</p>
+                    <p>🏆 Sports World</p>
+                </div>
+
+                <form onsubmit="alert('Thank you for your message!'); return false;">
+
+                    <label>Name:</label>
+                    <input type="text" placeholder="Enter your name" required>
+
+                    <label>Email:</label>
+                    <input type="email" placeholder="Enter your email" required>
+
+                    <label>Message:</label>
+                    <textarea placeholder="Write your message here..." required></textarea>
+
+                    <button class="button" type="submit">
+                        SEND MESSAGE
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- SPORT INFORMATION POP-UP -->
+        <div class="sport-modal" id="sportModal" onclick="closeSportOutside(event)">
+            <div class="sport-modal-content" role="dialog" aria-modal="true" aria-labelledby="sportTitle">
+                <button class="close-modal" onclick="closeSport()" aria-label="Close">×</button>
+                <div id="sportDetails"></div>
+            </div>
+        </div>
+
+    </main>
+
+
+    <footer>
+        © 2026 Sports World | Learn Sports. Stay Active. Enjoy Life.
+    </footer>
+
+    <script>
+
+        const sportInfo = {
+            Basketball: {
+                description: "Basketball is a team sport played by two teams. Players use their hands to pass, dribble, and shoot the ball into the opponent's basket.",
+                objective: "Score more points than the opposing team by shooting the ball into the basket.",
+                rules: [
+                    "Each team has five players on the court.",
+                    "Players must dribble while moving with the ball.",
+                    "Avoid pushing, holding, or hitting other players.",
+                    "A regular field goal is worth two points, while a shot beyond the three-point line is worth three."
+                ],
+                fact: "Basketball was invented by James Naismith in 1891."
+            },
+            Football: {
+                description: "Football, also called soccer, is a team sport played using a ball on a rectangular field.",
+                objective: "Score goals by getting the ball into the opponent's goal.",
+                rules: [
+                    "Each team normally has eleven players.",
+                    "Players cannot deliberately use their hands or arms to play the ball, except the goalkeeper within their penalty area.",
+                    "The team with more goals wins.",
+                    "Players must follow the referee's decisions."
+                ],
+                fact: "The FIFA World Cup is one of the most popular football competitions."
+            },
+            Volleyball: {
+                description: "Volleyball is a team sport where two teams are separated by a net and try to send the ball into the other team's court.",
+                objective: "Make the ball land inside the opponent's court and prevent it from landing on your side.",
+                rules: [
+                    "Each team normally has six players on the court.",
+                    "A team can touch the ball up to three times before returning it.",
+                    "Players cannot catch or hold the ball.",
+                    "A team earns a point when it wins a rally."
+                ],
+                fact: "Volleyball was invented by William G. Morgan in 1895."
+            },
+            Boxing: {
+                description: "Boxing is an individual combat sport where two athletes compete using approved punches, defense, and footwork.",
+                objective: "Win by scoring more points or by another result allowed under the competition rules.",
+                rules: [
+                    "Boxers must follow the referee's instructions.",
+                    "Only legal punches to permitted target areas are allowed.",
+                    "Hitting an opponent after the referee stops the contest is not allowed.",
+                    "Protective equipment and safety rules must be followed."
+                ],
+                fact: "Boxing is included in the Olympic sports program."
+            },
+            Baseball: {
+                description: "Baseball is a team sport played with a bat, ball, and bases. Teams take turns batting and fielding.",
+                objective: "Score runs by hitting the ball and safely reaching the bases.",
+                rules: [
+                    "Teams take turns batting and fielding.",
+                    "Batters try to hit the ball thrown by the pitcher.",
+                    "Players must reach the bases safely to score.",
+                    "Three outs end a team's turn at bat."
+                ],
+                fact: "Baseball is especially popular in countries such as the United States and Japan."
+            },
+            Badminton: {
+                description: "Badminton is a racket sport played with a shuttlecock. It can be played in singles or doubles.",
+                objective: "Hit the shuttlecock over the net so it lands inside the opponent's court.",
+                rules: [
+                    "Players use rackets to hit the shuttlecock.",
+                    "The shuttlecock must pass over the net.",
+                    "A rally ends when the shuttlecock lands outside the court or fails to cross the net.",
+                    "A standard game is played to 21 points."
+                ],
+                fact: "Badminton is an Olympic sport."
+            },
+            Tennis: {
+                description: "Tennis is a racket sport played by two players or two teams of two players.",
+                objective: "Hit the ball over the net and make it land inside the opponent's court.",
+                rules: [
+                    "The game begins with a serve.",
+                    "The serve must land in the correct service box.",
+                    "Players must hit the ball back before it bounces twice.",
+                    "Points are counted using 15, 30, 40, and game."
+                ],
+                fact: "Four major tennis tournaments are known as the Grand Slam tournaments."
+            },
+            Swimming: {
+                description: "Swimming is a water sport where athletes move through water using different strokes.",
+                objective: "Complete the swimming distance in the fastest time.",
+                rules: [
+                    "Swimmers must follow their assigned lanes.",
+                    "They must follow the starting signal.",
+                    "Each swimming event has specific stroke rules.",
+                    "Swimmers must touch the wall at the finish."
+                ],
+                fact: "Swimming is one of the sports included in the Olympic Games."
+            },
+            Athletics: {
+                description: "Athletics includes track and field events such as running, jumping, and throwing.",
+                objective: "Complete an event by running the fastest, jumping the farthest or highest, or throwing the farthest.",
+                rules: [
+                    "Runners must follow the starting signal.",
+                    "Athletes must follow the rules of their event.",
+                    "Runners must stay in their assigned lanes when required.",
+                    "False starts and other violations can lead to penalties."
+                ],
+                fact: "Athletics is one of the main sports featured in the Olympic Games."
+            }
+        };
+
+        function populateRulesPage() {
+            const rulesContainer = document.getElementById("rulesCards");
+            if (!rulesContainer) return;
+
+            const sportPictures = {
+                Basketball: "https://contents.mediadecathlon.com/p3095465/k$30b3143a7317baba1318c7e5b6c3d1c7/size-7-basketball-essential-r100-orange-kipsta-8547127.jpg?f=1920x0&format=auto",
+                Football: "https://images.rawpixel.com/image_800/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcC0yNTkta3V0Njc3MS1qal8xLmpwZw.jpg",
+                Volleyball: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-VsQbOVR07IiiqYZQ_8qLVVhe5aOMffg7hK81R8FSAeL_Xk0qgpYHTrN_&s=10",
+                Boxing: "https://i.pinimg.com/736x/0b/bc/17/0bbc17709416c5aef619e21093c82c67.jpg",
+                Baseball: "https://img.magnific.com/free-photo/baseball_23-2152015627.jpg?semt=ais_hybrid&w=740&q=80",
+                Badminton: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSNFANOsbIQ2Pgn8tG3YqHmnr9AH50QueHZwIWPNShJT7mqBIJL3yUeT-4&s=10",
+                Tennis: "https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=900&q=80",
+                Swimming: "https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=900&q=80",
+                Athletics: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80"
+            };
+
+            rulesContainer.innerHTML = Object.entries(sportInfo).map(([name, sport]) => `
+                <article class="card rule-card">
+                    <img src="${sportPictures[name]}" alt="${name} sport picture" loading="lazy">
+                    <h3>${name}</h3>
+                    <ul>${sport.rules.map(rule => `<li>${rule}</li>`).join("")}</ul>
+                </article>
+            `).join("");
+        }
+
+        populateRulesPage();
+
+        function openSport(name) {
+            let sport = sportInfo[name];
+            if (!sport) return;
+
+            let details = `
+                <h2 id="sportTitle">${name}</h2>
+                <h3>About the Sport</h3>
+                <p>${sport.description}</p>
+                <h3>Main Objective</h3>
+                <p>${sport.objective}</p>
+                <h3>Basic Rules</h3>
+                <ul>${sport.rules.map(rule => `<li>${rule}</li>`).join("")}</ul>
+                <h3>Did You Know?</h3>
+                <p>${sport.fact}</p>
+            `;
+
+            document.getElementById("sportDetails").innerHTML = details;
+            document.getElementById("sportModal").classList.add("show");
+        }
+
+        function closeSport() {
+            document.getElementById("sportModal").classList.remove("show");
+        }
+
+        function closeSportOutside(event) {
+            if (event.target.id === "sportModal") {
+                closeSport();
+            }
+        }
+
+        function showPage(pageName, button) {
+            let pages = document.querySelectorAll(".page");
+
+            pages.forEach(function(page) {
+                page.classList.remove("active");
+            });
+
+            document.getElementById(pageName).classList.add("active");
+
+            let buttons = document.querySelectorAll("nav button");
+
+            buttons.forEach(function(btn) {
+                btn.classList.remove("selected");
+            });
+
+            if (button) {
+                button.classList.add("selected");
+            } else {
+                buttons[0].classList.add("selected");
+            }
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") closeSport();
+        });
+
+    </script>
+
+</body>
+</html>
