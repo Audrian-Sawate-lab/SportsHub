@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports World - Contact</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        nav a {
+            background: transparent; color: white; border: none;
+            padding: 12px 13px; border-radius: 8px; font-size: 14px;
+            cursor: pointer; text-decoration: none;
+        }
+        nav a:hover, nav a.selected {
+            background: #55d6df; color: #063b78;
+        }
+        @media (max-width: 750px) {
+            nav a { font-size: 12px; padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🏆 SPORTS <span>WORLD</span></div>
+        <nav>
+                <a href="../index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="sports.html">Sports</a>
+                <a href="rules.html">Rules</a>
+                <a href="benefits.html">Benefits</a>
+                <a href="training.html">Training</a>
+                <a class="selected" href="contact.html">Contact</a>
+        </nav>
+    </header>
+    <main>
+        <section class="page active" id="contact">
+
+            <div class="page-heading">
+                <h2>CONTACT US</h2>
+                <p>We would love to hear from you!</p>
+            </div>
+
+            <div class="contact-layout">
+
+                <div class="contact-info">
+                    <h2 style="color:white;">GET IN TOUCH</h2>
+                    <h1>✉</h1>
+                    <h3>Have Questions?</h3>
+                    <p>Send us your message or suggestions.</p>
+                    <p>📧 Sportsworldssss@gmail.com</p>
+                    <p>🏆 Sports World</p>
+                </div>
+
+                <form onsubmit="alert('Thank you for your message!'); return false;">
+
+                    <label>Name:</label>
+                    <input type="text" placeholder="Enter your name" required>
+
+                    <label>Email:</label>
+                    <input type="email" placeholder="Enter your email" required>
+
+                    <label>Message:</label>
+                    <textarea placeholder="Write your message here..." required></textarea>
+
+                    <button class="button" type="submit">
+                        SEND MESSAGE
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+        
+    </main>
+    <footer>© 2026 Sports World | Learn Sports. Stay Active. Enjoy Life.</footer>
+    <script src="../js/script.js"></script>
+</body>
+</html>

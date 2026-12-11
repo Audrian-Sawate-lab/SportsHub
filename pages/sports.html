@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports World - Sports</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        nav a {
+            background: transparent; color: white; border: none;
+            padding: 12px 13px; border-radius: 8px; font-size: 14px;
+            cursor: pointer; text-decoration: none;
+        }
+        nav a:hover, nav a.selected {
+            background: #55d6df; color: #063b78;
+        }
+        @media (max-width: 750px) {
+            nav a { font-size: 12px; padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🏆 SPORTS <span>WORLD</span></div>
+        <nav>
+                <a href="../index.html">Home</a>
+                <a href="about.html">About</a>
+                <a class="selected" href="sports.html">Sports</a>
+                <a href="rules.html">Rules</a>
+                <a href="benefits.html">Benefits</a>
+                <a href="training.html">Training</a>
+                <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+    <main>
+        <section class="page active" id="sports">
+
+            <div class="page-heading">
+                <h2>TYPES OF SPORTS</h2>
+                <p>Click any sport to learn more about it.</p>
+            </div>
+
+            <div class="cards">
+
+                <div class="card" onclick="openSport('Basketball')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Basketball')}">
+                    <img src="https://contents.mediadecathlon.com/p3095465/k$30b3143a7317baba1318c7e5b6c3d1c7/size-7-basketball-essential-r100-orange-kipsta-8547127.jpg?f=1920x0&format=auto" alt="Basketball">
+                    <h3>Basketball</h3>
+                    <p>A team sport played by shooting a ball into a hoop.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Football')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Football')}">
+                    <img src="https://images.rawpixel.com/image_800/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcC0yNTkta3V0Njc3MS1qal8xLmpwZw.jpg" alt="Football">
+                    <h3>Football</h3>
+                    <p>A sport where players work together to score goals.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Volleyball')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Volleyball')}">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-VsQbOVR07IiiqYZQ_8qLVVhe5aOMffg7hK81R8FSAeL_Xk0qgpYHTrN_&s=10" alt="Volleyball">
+                    <h3>Volleyball</h3>
+                    <p>A team sport played by hitting a ball over a net.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Boxing')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Boxing')}">
+                    <img src="https://i.pinimg.com/736x/0b/bc/17/0bbc17709416c5aef619e21093c82c67.jpg" alt="Boxing">
+                    <h3>Boxing</h3>
+                    <p>A sport that involves punching, defending, and footwork.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Baseball')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Baseball')}">
+                    <img src="https://img.magnific.com/free-photo/baseball_23-2152015627.jpg?semt=ais_hybrid&w=740&q=80" alt="Baseball">
+                    <h3>Baseball</h3>
+                    <p>A sport played using a bat, ball, and gloves.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Badminton')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Badminton')}">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSNFANOsbIQ2Pgn8tG3YqHmnr9AH50QueHZwIWPNShJT7mqBIJL3yUeT-4&s=10" alt="Badminton">
+                    <h3>Badminton</h3>
+                    <p>A racket sport played using a shuttlecock.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Tennis')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Tennis')}">
+                    <img src="https://th.bing.com/th/id/R.9fc9c1b8ed1060e2eedb9891001a61d1?rik=eOFFMykYeYSypg&riu=http%3a%2f%2fimages.wikia.com%2fnintendo%2fen%2fimages%2f3%2f3e%2fMTO_Tennis_Ball.png&ehk=ESWUIKe6KfEUfR51PZcwnYuTyUDoF3%2f60lbWI3ka6Yg%3d&risl=1&pid=ImgRaw&r=0" alt="Tennis">
+                    <h3>Tennis</h3>
+                    <p>A racket sport where players hit a ball over a net.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Swimming')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Swimming')}">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.QxbSDbTJZuLOUl63QdljdAHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Swimming">
+                    <h3>Swimming</h3>
+                    <p>A water sport that uses different swimming strokes.</p>
+                </div>
+
+                <div class="card" onclick="openSport('Athletics')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSport('Athletics')}">
+                    <img src="https://images.squarespace-cdn.com/content/v1/62fbfbed423b4f1bb8caed31/cab94db4-0de7-4913-81bb-5f9f64c47894/4.jpg?format=1500w" alt="Athletics">
+                    <h3>Athletics</h3>
+                    <p>Includes running, jumping, and throwing events.</p>
+                </div>
+
+            </div>
+        </section>
+        
+        <div class="sport-modal" id="sportModal" onclick="closeSportOutside(event)">
+            <div class="sport-modal-content" role="dialog" aria-modal="true" aria-labelledby="sportTitle">
+                <button class="close-modal" onclick="closeSport()" aria-label="Close">×</button>
+                <div id="sportDetails"></div>
+            </div>
+
+    </main>
+    <footer>© 2026 Sports World | Learn Sports. Stay Active. Enjoy Life.</footer>
+    <script src="../js/script.js"></script>
+</body>
+</html>
